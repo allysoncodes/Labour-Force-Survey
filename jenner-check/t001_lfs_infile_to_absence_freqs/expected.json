@@ -1,0 +1,16 @@
+{
+  "_captured_at": "2026-12-03T04:05:07.444016Z",
+  "_captured_run_id": "r_68558d1395e94c77af8e0d1764f1c2d3",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.TEST1 has 60 observations and 60 variables.",
+    "NOTE: The data set A.BC_ONLY has 20 observations and 60 variables.",
+    "NOTE: The data set WORK.ABS_BC has 20 observations and 60 variables.",
+    "NOTE: The data set A.HCW_ABSBC has 5 observations and 60 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ]
+}

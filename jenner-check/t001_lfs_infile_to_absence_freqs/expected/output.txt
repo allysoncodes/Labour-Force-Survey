@@ -1,0 +1,231 @@
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        A.LFS                  Observations          60
+                          Member Type          DATA                   Variables             60
+                          Engine               PARQUET                Indexes               0
+                          Created              12/03/2026 04:04:58    Deleted Observations  0
+                          Last Modified        12/03/2026 04:04:58    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                           Filename           ././lfs.parquet
+                                           Release Created    1.5.133
+                                           Host Created       LINUX
+                                           Inode Number       10645752
+                                           Access Permission  rw-r--r--
+                                           File Size (bytes)  51037
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                   #    Variable    Type    Len    Format     Informat
+
+                                   8    AGE_6       Char     14    $14.       $14.
+                                   7    AGE_12      Char     14    $14.       $14.
+                                  59    AGYOWNK     Char     32    $32.       $32.
+                                  24    AHRSMAIN    Num       8    BEST12.    BEST32.
+                                  27    ATOTHRS     Num       8    BEST12.    BEST32.
+                                  47    AVAILABL    Char      1    $1.        $1.
+                                   6    CMA         Char     20    $20.       $20.
+                                  15    COWMAIN     Char     44    $44.       $44.
+                                  46    DURJLESS    Num       8    BEST12.    BEST32.
+                                  41    DURUNEMP    Char      1    $1.        $1.
+                                  11    EDUC        Char     36    $36.       $36.
+                                  58    EFAMTYPE    Char     84    $84.       $84.
+                                  39    ESTSIZE     Char     22    $22.       $22.
+                                  13    EVERWORK    Char     27    $27.       $27.
+                                  60    FINALWT     Num       8    BEST12.    BEST32.
+                                  40    FIRMSIZE    Char     23    $23.       $23.
+                                  42    FLOWUNEM    Char      1    $1.        $1.
+                                  14    FTPTLAST    Char      1    $1.        $1.
+                                  25    FTPTMAIN    Char      9    $9.        $9.
+                                  36    HRLYEARN    Num       8    BEST12.    BEST32.
+                                  28    HRSAWAY     Num       8    BEST12.    BEST32.
+                                  16    IMMIG       Char     46    $46.       $46.
+                                   4    LFSSTAT     Char     28    $28.       $28.
+                                  52    LKANSADS    Char      1    $1.        $1.
+                                  51    LKATADS     Char      1    $1.        $1.
+                                  49    LKEMPLOY    Char      1    $1.        $1.
+                                  53    LKOTHERN    Char      1    $1.        $1.
+                                  48    LKPUBAG     Char      1    $1.        $1.
+                                  50    LKRELS      Char      1    $1.        $1.
+                                  10    MARSTAT     Char     23    $23.       $23.
+                                  12    MJH         Char     42    $42.       $42.
+                                  17    NAICS_21    Char     49    $49.       $49.
+                                  18    NOC_10      Char     77    $77.       $77.
+                                  19    NOC_40      Char     83    $83.       $83.
+                                  30    PAIDOT      Num       8    BEST12.    BEST32.
+                                  22    PAYAWAY     Char      1    $1.        $1.
+                                  38    PERMTEMP    Char      9    $9.        $9.
+                                  35    PREVTEN     Char      1    $1.        $1.
+                                  54    PRIORACT    Char      1    $1.        $1.
+                                   5    PROV        Char     25    $25.       $25.
+                                   1    REC_NUM     Num       8    BEST12.    BEST32.
+                                  57    SCHOOLN     Char     17    $17.       $17.
+                                   9    SEX         Char      6    $6.        $6.
+                                   3    SURVMNTH    Char      7    $7.        $7.
+                                   2    SURVYEAR    Num       8    BEST12.    BEST32.
+                                  34    TENURE      Num       8    BEST12.    BEST32.
+                                  56    TLOLOOK     Char      1    $1.        $1.
+                                  23    UHRSMAIN    Num       8    BEST12.    BEST32.
+                                  43    UNEMFTPT    Char      1    $1.        $1.
+                                  37    union       Char     68    $68.       $68.
+                                  31    UNPAIDOT    Num       8    BEST12.    BEST32.
+                                  26    UTOTHRS     Num       8    BEST12.    BEST32.
+                                  45    WHYLEFTN    Char      1    $1.        $1.
+                                  44    WHYLEFTO    Char      1    $1.        $1.
+                                  33    WHYPT       Char    101    $101.      $101.
+                                  21    WKSAWAY     Num       8    BEST12.    BEST32.
+                                  32    XTRAHRS     Num       8    BEST12.    BEST32.
+                                  20    YABSENT     Char     20    $20.       $20.
+                                  29    YAWAY       Char     35    $35.       $35.
+                                  55    YNOLOOK     Char     43    $43.       $43.
+
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         PROV                Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         Alberta                   20       33.33            20        33.33
+                         British Columbia          20       33.33            40        66.67
+                         Ontario                   20       33.33            60       100.00
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                         NOC_10               Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         Sales and service          20      100.00            20       100.00
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           NOC_40          Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Retail sales          20      100.00            20       100.00
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                               Cumulative    Cumulative
+                 NAICS_21                             Frequency     Percent     Frequency      Percent
+                 --------------------------------------------------------------------------------------
+                 Construction                                5       25.00             5        25.00
+                 Educational services                        5       25.00            10        50.00
+                 Health care and social assistance           5       25.00            15        75.00
+                 Retail trade                                5       25.00            20       100.00
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     6
+
+                                                   The FREQ Procedure
+
+                                              Table of NAICS_21 by YABSENT
+
+                                   NAICS_21                          YABSENT
+
+                                   Frequency                        |
+                                   Percent                          |
+                                   Row Pct                          |
+                                   Col Pct                          |Own illn|  Total
+                                                                    |ess or d|
+                                                                    |isab    |
+                                   ---------------------------------+--------+
+                                   Construction                     |      5 |      5
+                                                                    |  25.00 |  25.00
+                                                                    | 100.00 |
+                                                                    |  25.00 |
+                                   ---------------------------------+--------+
+                                   Educational services             |      5 |      5
+                                                                    |  25.00 |  25.00
+                                                                    | 100.00 |
+                                                                    |  25.00 |
+                                   ---------------------------------+--------+
+                                   Health care and social assistance|      5 |      5
+                                                                    |  25.00 |  25.00
+                                                                    | 100.00 |
+                                                                    |  25.00 |
+                                   ---------------------------------+--------+
+                                   Retail trade                     |      5 |      5
+                                                                    |  25.00 |  25.00
+                                                                    | 100.00 |
+                                                                    |  25.00 |
+                                   ---------------------------------+--------+
+                                   Total                                  20       20
+                                                                      100.00   100.00
+
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       YABSENT                 Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Own illness or disab          20      100.00            20       100.00
+
+                                                   The Jenner System              04:04 Thursday, December 3, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     YAWAY                        Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     Own illness or disability          20      100.00            20       100.00
+
+                                     frequency of absences in different occupations                                    9
+                                                                                  04:04 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+     NAICS_21                             YABSENT                 Frequency    Percent    Cumulative    Cumulative
+                                                                                           Frequency       Percent
+     -------------------------------------------------------------------------------------------------------------
+     Construction                         Own illness or disab            5     25.00             5        25.00
+     Educational services                 Own illness or disab            5     25.00            10        50.00
+     Health care and social assistance    Own illness or disab            5     25.00            15        75.00
+     Retail trade                         Own illness or disab            5     25.00            20       100.00
+
+
+                                     frequency of absences in different occupations                                   10
+                                                                                  04:04 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+   NAICS_21                             YAWAY                        Frequency    Percent    Cumulative    Cumulative
+                                                                                              Frequency       Percent
+   ------------------------------------------------------------------------------------------------------------------
+   Construction                         Own illness or disability            5     25.00             5        25.00
+   Educational services                 Own illness or disability            5     25.00            10        50.00
+   Health care and social assistance    Own illness or disability            5     25.00            15        75.00
+   Retail trade                         Own illness or disability            5     25.00            20       100.00
+
+
+                                     frequency of absences in different occupations                                   11
+                                                                                  04:04 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       YABSENT                 Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Own illness or disab           5      100.00             5       100.00
+
+                                                                           Cumulative    Cumulative
+                     YAWAY                        Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     Own illness or disability           5      100.00             5       100.00

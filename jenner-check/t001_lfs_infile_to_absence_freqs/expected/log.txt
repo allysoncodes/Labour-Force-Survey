@@ -1,0 +1,463 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the monthly LFS extract: a small CSV with the same 60 columns, written next to the script */
+5          filename lfscsv "lfs_combined_mock.csv";
+NOTE: Fileref LFSCSV assigned to lfs_combined_mock.csv.
+6          data _null_;
+7            file lfscsv;
+8            length line $1000;
+9            if _n_=1 then put "REC_NUM,SURVYEAR,SURVMNTH,LFSSTAT,PROV,CMA,AGE_12,AGE_6,SEX,MARSTAT,EDUC,MJH,EVERWORK,FTPTLAST,COWMAIN,IMMIG,NAICS_21,NOC_10,NOC_40,YABSENT,WKSAWAY,PAYAWAY,UHRSMAIN,AHRSMAIN,FTPTMAIN,UTOTHRS,ATOTHRS,HRSAWAY,YAWAY,PAIDOT,UNPAIDOT,XTRAHRS,WHYPT,TENURE,PREVTEN,HRLYEARN,UNION,PERMTEMP,ESTSIZE,FIRMSIZE,DURUNEMP,FLOWUNEM,UNEMFTPT,WHYLEFTO,WHYLEFTN,DURJLESS,AVAILABL,LKPUBAG,LKEMPLOY,LKRELS,LKATADS,LKANSADS,LKOTHERN,PRIORACT,YNOLOOK,TLOLOOK,SCHOOLN,EFAMTYPE,AGYOWNK,FINALWT";
+10           array prov{3} $25 _temporary_ ("British Columbia","Ontario","Alberta");
+11           array naics{4} $49 _temporary_ ("Health care and social assistance","Retail trade","Construction","Educational services");
+12           array yabs{3} $20 _temporary_ ("Own illness or disab","Vacation","Not absent");
+13           array yaw{3} $35 _temporary_ ("Own illness or disability","Vacation","Not away");
+14           array sx{2} $6 _temporary_ ("Female","Male");
+15           do i=1 to 60;
+16             p=prov{1+mod(i,3)}; n=naics{1+mod(i,4)}; a=yabs{1+mod(i,3)}; w=yaw{1+mod(i*2,3)}; s=sx{1+mod(i,2)};
+17             line=catx(",",i,2018+mod(i,2),"January","Employed",p,"Vancouver","25 to 29 years","25 to 34 years",s,"Married","Bachelors degree","Single job holder","Worked",
+18               "x","Employee","Non-immigrant",n,"Sales and service","Retail sales",a,"0","x",
+19               "37.5","37.5","Full-time","37.5","37.5","0",w,"0","0","0","x","60","x","25.5","Non-union","Permanent","20 to 99","20 to 99","x","x","x","x","x","0","x","x","x","x","x","x","x","x","x","x","Two-parent family","x",put(100+i,best12.));
+20             put line;
+21           end;
+22         run;
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+NOTE: DATA _null_
+
+NOTE: Writing to fileref lfscsv (/tmp/work/r_68558d1395e94c77af8e0d1764f1c2d3/lfs_combined_mock.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23         /*importing lfs data  */
+24         data WORK.TEST1    ;
+25                   %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+26                      infile lfscsv delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+27                         informat REC_NUM best32. ;
+28                        informat SURVYEAR best32. ;
+29                         informat SURVMNTH $7. ;
+30                       informat LFSSTAT $28. ;
+31                        informat PROV $25. ;
+32                          informat CMA $20. ;
+33                       informat AGE_12 $14. ;
+34                       informat AGE_6 $14. ;
+35                       informat SEX $6. ;
+36                        informat MARSTAT $23. ;
+37                         informat EDUC $36. ;
+38                        informat MJH $42. ;
+39                         informat EVERWORK $27. ;
+40                         informat FTPTLAST $1. ;
+41                        informat COWMAIN $44. ;
+42                        informat IMMIG $46. ;
+43                       informat NAICS_21 $49. ;
+44                         informat NOC_10 $77. ;
+45                        informat NOC_40 $83. ;
+46                       informat YABSENT $20. ;
+47                       informat WKSAWAY best32. ;
+48                       informat PAYAWAY $1. ;
+49                       informat UHRSMAIN best32. ;
+50                       informat AHRSMAIN best32. ;
+51                        informat FTPTMAIN $9. ;
+52                        informat UTOTHRS best32. ;
+53                       informat ATOTHRS best32. ;
+54                        informat HRSAWAY best32. ;
+55                       informat YAWAY $35. ;
+56                       informat PAIDOT best32. ;
+57                        informat UNPAIDOT best32. ;
+58                        informat XTRAHRS best32. ;
+59                       informat WHYPT $101. ;
+60                       informat TENURE best32. ;
+61                       informat PREVTEN $1. ;
+62                         informat HRLYEARN best32. ;
+63                         informat UNION $68. ;
+64                        informat PERMTEMP $9. ;
+65                        informat ESTSIZE $22. ;
+66                        informat FIRMSIZE $23. ;
+67                        informat DURUNEMP $1. ;
+68                        informat FLOWUNEM $1. ;
+69                      informat UNEMFTPT $1. ;
+70                        informat WHYLEFTO $1. ;
+71                       informat WHYLEFTN $1. ;
+72                       informat DURJLESS best32. ;
+73                        informat AVAILABL $1. ;
+74                       informat LKPUBAG $1. ;
+75                       informat LKEMPLOY $1. ;
+76                     informat LKRELS $1. ;
+77                        informat LKATADS $1. ;
+78                      informat LKANSADS $1. ;
+79                     informat LKOTHERN $1. ;
+80                      informat PRIORACT $1. ;
+81                      informat YNOLOOK $43. ;
+82                       informat TLOLOOK $1. ;
+83                        informat SCHOOLN $17. ;
+84                        informat EFAMTYPE $84. ;
+85                      informat AGYOWNK $32. ;
+86                       informat FINALWT best32. ;
+87                      format REC_NUM best12. ;
+88                      format SURVYEAR best12. ;
+89                       format SURVMNTH $7. ;
+90                       format LFSSTAT $28. ;
+91                       format PROV $25. ;
+92                       format CMA $20. ;
+93                      format AGE_12 $14. ;
+94                       format AGE_6 $14. ;
+95                      format SEX $6. ;
+96                       format MARSTAT $23. ;
+97                      format EDUC $36. ;
+98                        format MJH $42. ;
+99                        format EVERWORK $27. ;
+100                     format FTPTLAST $1. ;
+101                      format COWMAIN $44. ;
+102                      format IMMIG $46. ;
+103                       format NAICS_21 $49. ;
+104                       format NOC_10 $77. ;
+105                      format NOC_40 $83. ;
+106                        format YABSENT $20. ;
+107                      format WKSAWAY best12. ;
+108                       format PAYAWAY $1. ;
+109                       format UHRSMAIN best12. ;
+110                       format AHRSMAIN best12. ;
+111                       format FTPTMAIN $9. ;
+112                        format UTOTHRS best12. ;
+113                      format ATOTHRS best12. ;
+114                      format HRSAWAY best12. ;
+115                       format YAWAY $35. ;
+116                       format PAIDOT best12. ;
+117                     format UNPAIDOT best12. ;
+118                       format XTRAHRS best12. ;
+119                        format WHYPT $101. ;
+120                      format TENURE best12. ;
+121                       format PREVTEN $1. ;
+122                       format HRLYEARN best12. ;
+123                        format UNION $68. ;
+124                       format PERMTEMP $9. ;
+125                       format ESTSIZE $22. ;
+126                      format FIRMSIZE $23. ;
+127                      format DURUNEMP $1. ;
+128                       format FLOWUNEM $1. ;
+129                       format UNEMFTPT $1. ;
+130                      format WHYLEFTO $1. ;
+131                      format WHYLEFTN $1. ;
+132                      format DURJLESS best12. ;
+133                       format AVAILABL $1. ;
+134                      format LKPUBAG $1. ;
+135                     format LKEMPLOY $1. ;
+136                     format LKRELS $1. ;
+137                      format LKATADS $1. ;
+138                     format LKANSADS $1. ;
+139                       format LKOTHERN $1. ;
+140                     format PRIORACT $1. ;
+141                      format YNOLOOK $43. ;
+142                      format TLOLOOK $1. ;
+143                      format SCHOOLN $17. ;
+144                     format EFAMTYPE $84. ;
+145                       format AGYOWNK $32. ;
+146                       format FINALWT best12. ;
+147                   input
+148                                REC_NUM
+149                               SURVYEAR
+150                                SURVMNTH  $
+151                                 LFSSTAT  $
+152                                PROV  $
+153                                CMA  $
+154                               AGE_12  $
+155                               AGE_6  $
+156                               SEX  $
+157                                MARSTAT  $
+158                              EDUC  $
+159                               MJH  $
+160                                EVERWORK  $
+161                                FTPTLAST  $
+162                               COWMAIN  $
+163                                IMMIG  $
+164                               NAICS_21  $
+165                                NOC_10  $
+166                                 NOC_40  $
+167                               YABSENT  $
+168                                WKSAWAY
+169                                PAYAWAY  $
+170                                 UHRSMAIN
+171                               AHRSMAIN
+172                                 FTPTMAIN  $
+173                                UTOTHRS
+174                                ATOTHRS
+175                                HRSAWAY
+176                               YAWAY  $
+177                                 PAIDOT
+178                              UNPAIDOT
+179                                XTRAHRS
+180                                WHYPT  $
+181                               TENURE
+182                               PREVTEN  $
+183                               HRLYEARN
+184                                UNION  $
+185                                PERMTEMP  $
+186                               ESTSIZE  $
+187                               FIRMSIZE  $
+188                                 DURUNEMP  $
+189                                 FLOWUNEM  $
+190                                 UNEMFTPT  $
+191                                 WHYLEFTO  $
+192                                 WHYLEFTN  $
+193                                 DURJLESS
+194                                 AVAILABL  $
+195                                 LKPUBAG  $
+196                                 LKEMPLOY  $
+197                                 LKRELS  $
+198                                 LKATADS  $
+199                                 LKANSADS  $
+200                                 LKOTHERN  $
+201                                PRIORACT  $
+202                                 YNOLOOK  $
+203                                 TLOLOOK  $
+204                                SCHOOLN  $
+205                                EFAMTYPE  $
+206                                AGYOWNK  $
+207                                 FINALWT
+208                     ;
+209                     if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+210                    run;
+NOTE: DATA WORK.TEST1
+
+NOTE: Reading from fileref lfscsv (lfs_combined_mock.csv)
+
+NOTE: 60 records were read from the infile LFSCSV.
+NOTE: The data set WORK.TEST1 has 60 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+211        /***Note: I originally used proc import but SAS was guessing the wrong attributes for some variables. Therefore, I had to do it manually.  */
+212
+213
+214
+215        /*libname for easy access to data  */
+216        libname a ".";
+NOTE: Library A assigned path=..
+217
+218        /*saving appended LFS data in library  */
+219        data a.lfs; set work.test1; run;
+NOTE: DATA A.LFS
+
+
+NOTE: There were 60 observations read from the data set WORK.TEST1.
+NOTE: The data set A.LFS has 60 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+220
+221        /* confirm attributes of lfs data */
+222        ods rtf file = "lfs_attributes.rtf";
+223        proc contents data=a.lfs; run;
+NOTE: PROC CONTENTS data=A.LFS
+
+224        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_68558d1395e94c77af8e0d1764f1c2d3/lfs_attributes.rtf.
+225
+226        /*look at how many in each province  */
+227        proc freq data=a.lfs;
+228        	table PROV;
+229        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+230
+231        /* sort by those only living in BC */
+232        data bc_only;
+233        	set a.lfs;
+234        	where PROV="British Columbia";
+235        	RUN;
+NOTE: DATA WORK.BC_ONLY
+
+
+NOTE: There were 20 observations read from the data set A.LFS.
+      WHERE PROV='British Columbia';
+NOTE: The data set WORK.BC_ONLY has 20 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+236
+237        /*save bc_only in sasdat folder  */
+238        data a.bc_only; set bc_only;run;
+NOTE: DATA A.BC_ONLY
+
+
+NOTE: There were 20 observations read from the data set WORK.BC_ONLY.
+NOTE: The data set A.BC_ONLY has 20 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+239
+240        /*LOOK AT NOC_10  */
+241        proc freq data=a.bc_only;
+242        	table NOC_10;
+243        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+244
+245        /*LOOK AT NOC_40  */
+246        proc freq data=a.bc_only;
+247        	table NOC_40;
+248        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+249
+250        /* Look at NAICS_21 */
+251        proc freq data=a.bc_only;
+252        	table NAICS_21;
+253        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+254
+255        /* look at how many absences are spread out across occupations
+256        then we are saving to excel's first sheet*/
+257        ods excel file = "occ_abs.xlsx" options(sheet_name="freq_abs");
+258        proc freq data=a.bc_only;
+259        	table NAICS_21*YABSENT;
+260        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+261
+262
+263
+264        /* look at frequency of those absent full week and away part of the week */
+265        proc freq data=a.bc_only;
+266        	table YABSENT;
+267        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+268
+269        proc freq data=a.bc_only;
+270        	table YAWAY;
+271        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+272
+273        /*bar chart of absences across all occupations 	 */
+274        proc sql;
+275        create table bar_abs_occ as
+276        select YABSENT, NAICS_21, SEX
+277        FROM A.BC_ONLY
+278        WHERE YABSENT = "Own illness or disab";
+279        run;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.BAR_ABS_OCC created, with 20 rows and 3 columns.
+NOTE: PROC SQL statement used.
+280
+281        /*and then save to excel second sheet */
+282        ods excel options(sheet_name="bar_chart");
+283        proc sgplot data =work.bar_abs_occ;
+284        vbar NAICS_21;
+285        title 'frequency of absences in different occupations';
+286        yaxis label = "frequency of absences";
+287        run;
+NOTE: PROC SGPLOT data=WORK.BAR_ABS_OCC
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+WARNING: Jenner does not place graphs in the EXCEL document. The graph is written only as an SVG file and a PNG file.
+288        ods excel close;
+NOTE: ODS EXCEL: wrote workbook to /tmp/work/r_68558d1395e94c77af8e0d1764f1c2d3/occ_abs.xlsx (typed cells from IR).
+289
+290        /*As we can see from the bar chart, healthcare occupations' absences are still the highest  */
+291
+292        /* create dataset of those absent fully in the week or part week in BC */
+293        data abs_BC;
+294        	set a.bc_only;
+295        	where YABSENT = "Own illness or disab" OR YAWAY = "Own illness or disability";
+296        	run;
+NOTE: DATA WORK.ABS_BC
+
+
+NOTE: There were 20 observations read from the data set A.BC_ONLY.
+      WHERE (YABSENT='Own illness or disab') or (YAWAY='Own illness or disability');
+NOTE: The data set WORK.ABS_BC has 20 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+297
+298        data a.abs_BC; set abs_BC; run;
+NOTE: DATA A.ABS_BC
+
+
+NOTE: There were 20 observations read from the data set WORK.ABS_BC.
+NOTE: The data set A.ABS_BC has 20 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+299
+300        /* look at frequency of those absent */
+301        proc freq data=a.abs_BC;
+302        	table NAICS_21*YABSENT/list;
+303        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+304
+305        proc freq data=a.abs_BC;
+306        	table NAICS_21*YAWAY/list;
+307        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+308
+309        /* Compared to other occupations, health care and social occupations show the highest absences
+310        both for full absence and part-time absence in a week.  */
+311
+312        /* further subset data to just healthcare occupations */
+313        data hcw_absBC;
+314        	set a.abs_bc;
+315        	where NAICS_21="Health care and social assistance";
+316        	run;
+NOTE: DATA WORK.HCW_ABSBC
+
+
+NOTE: There were 5 observations read from the data set A.ABS_BC.
+      WHERE NAICS_21='Health care and social assistance';
+NOTE: The data set WORK.HCW_ABSBC has 5 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+317
+318        data a.hcw_absBC; set hcw_absBC; run;
+NOTE: DATA A.HCW_ABSBC
+
+
+NOTE: There were 5 observations read from the data set WORK.HCW_ABSBC.
+NOTE: The data set A.HCW_ABSBC has 5 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+319
+320
+321        /* look at how many HCW absent or part-absent for the week  */
+322        proc freq data=a.hcw_absbc;
+323        	table YABSENT YAWAY;
+324        	run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+325
+326        /* do absences differ between males and females?*/
+327        /* then saving bar chart to rtf(word doc) */
+328        ods rtf file="absent_gender.rtf";
+329        proc sgplot data =work.bar_abs_occ;
+330        vbar sex;
+331        title 'absences by sex';
+332        run;
+NOTE: PROC SGPLOT data=WORK.BAR_ABS_OCC
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+333        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_68558d1395e94c77af8e0d1764f1c2d3/absent_gender.rtf.
+334        /*yes, there are more females absent  */
+335
+336        /*END OF DOCUMENT  */
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348

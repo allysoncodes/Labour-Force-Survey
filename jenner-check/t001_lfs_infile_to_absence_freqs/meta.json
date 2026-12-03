@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_lfs_infile_to_absence_freqs",
+  "source_file": "LFS_Project.sas",
+  "source_blob_sha": "98ad1e6e707e3e60e1bda44bebd1dc773b8bb03f",
+  "source_commit": "da289932aa7a04cca062b21d5da9d23755dcf0dc",
+  "notes": "Lines 57-382 of LFS_Project.sas (manual INFILE import through the absence PROC FREQs, SQL subset and SGPLOT charts) on a 60-row mock CSV with the same columns; only the file, libname and ODS paths were redirected."
+}
